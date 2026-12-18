@@ -22,6 +22,8 @@ export type LicenseRole = "Ringer" | "Helper" | "Associate" | "Communication";
 
 export type RingStatus = "In stock" | "Assigned" | "In use" | "Observed" | "Decommissioned"
 
+export type RingNumberFormat = "sering" | "euring";
+
 export type ActorRef = EntityRef<"actor">;
 export type LicenseRef = EntityRef<"license">;
 export type LicenseDocumentRef = EntityRef<"document">;
@@ -125,7 +127,6 @@ export type RingType = RingTypeRef & {
 export type RingSeries = RingSeriesRef & {
     prefix: string;
     numberOfDigits: number;
-    fillerStyle: "sering" | "euring";
     color?: string;
     hasWebAddress: boolean;
 }
@@ -319,10 +320,18 @@ export function toRecord<T extends {id: string}>(items: T[]): Record<string, T> 
     }, {})
 }
 
-export function ringIdentifier(number: number, series: RingSeries): string {
-    const fillCharacter = series.fillerStyle === "sering" ? " " : ".";
-    const identifierSize = series.fillerStyle === "sering" ? 8 : 10;
-    const minimumNumberSize = Math.max(series.numberOfDigits, identifierSize - series.prefix.length);
-    const numberPart = String(number).padStart(series.numberOfDigits, "0").padStart(minimumNumberSize, fillCharacter);
-    return `${series.prefix}${numberPart}`;
+export function ringIdentifier(number: number, series: RingSeries, format: RingNumberFormat = "euring"): string {
+    const fillCharacter = format === "sering" ? " " : ".";
+    const identifierSize = format === "sering" ? 8 : 10;
+    const baseNumber = `${series.prefix}${String(number).padStart(series.numberOfDigits, "0")}`;
+    const split = baseNumber.match("(w*?)([0-9]+w*)")
+
+    if (!split) {
+        return baseNumber;
+    } else {
+        const prefix = split[1]
+        const number = split[2]
+        const minimumNumberSize = Math.max(number.length, identifierSize - prefix.length);
+        return `${series.prefix}${number.padStart(minimumNumberSize, fillCharacter)}`;
+    }
 }

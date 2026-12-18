@@ -40,7 +40,6 @@ function EntryViewBase() {
     identifier: ringIdentifier(0, entry),
     prefix: entry.prefix,
     numberOfDigits: entry.numberOfDigits,
-    fillerStyle: entry.fillerStyle,
     color: entry.color ?? "-",
     hasWebAddress: entry.hasWebAddress,
   }
@@ -48,7 +47,6 @@ function EntryViewBase() {
     identifier: "Identifier",
     prefix: "Prefix",
     numberOfDigits: "Number of digits",
-    fillerStyle: "Filler style",
     color: "Color",
     hasWebAddress: "Has web address",
   };

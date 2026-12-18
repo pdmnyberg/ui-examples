@@ -1346,13 +1346,11 @@ export class BirdRingingDataGenerator implements DataGenerator<{
 
     createRingSeries(numberOfSeries: number): Record<string, RingSeries> {
         const fixedRandom = this.randomContext;
-        const fillerStyles: RingSeries["fillerStyle"][] = ["sering", "euring"];
         const prefixes: string[] = ["A", "B", "C", "D", "AB", "AC"];
         const numberOfDigitsOptions: number[] = [5, 6, 7, 8, 9, 10];
         const colors = [undefined, undefined, undefined, undefined, undefined, undefined, "Red", "Blue", "Green"]
         const series = Array.from({length: numberOfSeries}).map<RingSeries>((_, index) => ({
             id: `ring-series-${index}`,
-            fillerStyle: fixedRandom.choice(fillerStyles),
             prefix: fixedRandom.choice(prefixes),
             numberOfDigits: fixedRandom.choice(numberOfDigitsOptions),
             color: fixedRandom.choice(colors),

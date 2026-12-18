@@ -36,10 +36,6 @@ export default function ListView() {
           term: String(item.numberOfDigits),
           component: String(item.numberOfDigits)
         },
-        fillerStyle: {
-          term: item.fillerStyle,
-          component: item.fillerStyle
-        },
         color: {
           term: item.color ?? "",
           component: item.color ?? "-"
@@ -57,7 +53,6 @@ export default function ListView() {
     identifier: "Identifier",
     prefix: "Prefix",
     numberOfDigits: "Number of digits",
-    fillerStyle: "Filler style",
     color: "Color",
     hasWebAddress: "Has web address",
   }
